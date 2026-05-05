@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayor Trey King | Official Digital Office | Dacula, Georgia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': {
+              950: '#00080f',
+              900: '#001020',
+              800: '#001530',
+              700: '#002147',
+              600: '#002e63',
+              500: '#003a7a',
+              400: '#1a5096',
+              300: '#4a7ab8',
+              200: '#8aadd4',
+              100: '#d0e0f0',
+            },
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body:    ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --navy-darkest: #00080f;
+      --navy-dark:    #001020;
+      --navy-deep:    #001530;
+      --navy-main:    #002147;
+      --navy-mid:     #002e63;
+      --navy-bright:  #1a5096;
+      --white:        #ffffff;
+      --off-white:    #f8f9fb;
+      --slate-light:  #f2f5f8;
+      --slate-mid:    #e0e7ef;
+      --slate-border: #c8d4e0;
+      --text-dark:    #080e18;
+      --text-mid:     #3a4a5c;
+      --text-muted:   #627080;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--navy-main); color: #fff; }
+
+    /* ── NOISE ── */
+    .noise::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1;
+    }
+
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ── NAV ── */
+    #navbar { transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease; }
+    #navbar.scrolled {
+      background: rgba(0,8,15,0.97) !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 2px 40px rgba(0,0,0,0.45);
+      padding-top: 0.7rem !important; padding-bottom: 0.7rem !important;
+    }
+    .nav-link {
+      position: relative; color: rgba(255,255,255,0.72);
+      font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px; background: rgba(255,255,255,0.6);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── BUTTONS ── */
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.75rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.22s, border-color 0.22s, color 0.22s, transform 0.18s;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.55);
+      color: #fff; transform: translateY(-1px);
+    }
+    .btn-ghost:active { transform: translateY(0); }
+
+    .btn-navy {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-main) 50%, var(--navy-mid) 100%);
+      background-size: 200%; background-position: 0%;
+      color: #fff; font-family: 'DM Sans', sans-serif; font-weight: 700;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid rgba(0,33,71,0.5);
+      box-shadow: 0 4px 20px rgba(0,33,71,0.38), inset 0 1px 0 rgba(255,255,255,0.1);
+      transition: background-position 0.4s, transform 0.18s, box-shadow 0.22s;
+    }
+    .btn-navy:hover {
+      background-position: 100%;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,33,71,0.52), inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .btn-navy:active { transform: translateY(0); }
+
+    .btn-white {
+      background: rgba(255,255,255,0.12); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 2px 14px rgba(0,0,0,0.12);
+      transition: background 0.22s, transform 0.18s, box-shadow 0.22s;
+    }
+    .btn-white:hover {
+      background: rgba(255,255,255,0.2); transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.2);
+    }
+    .btn-white:active { transform: translateY(0); }
+
+    /* ── HERO ── */
+    #hero {
+      background:
+        radial-gradient(ellipse at 68% 18%, rgba(26,80,150,0.22) 0%, transparent 52%),
+        radial-gradient(ellipse at 12% 82%, rgba(0,46,99,0.2) 0%, transparent 50%),
+        linear-gradient(150deg, var(--navy-darkest) 0%, var(--navy-dark) 28%, var(--navy-deep) 58%, var(--navy-main) 100%);
+      position: relative; overflow: hidden;
+    }
+    .geo-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06); pointer-events: none;
+      animation: pulse-ring 9s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%,100% { opacity: 0.5; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.03); }
+    }
+    .photo-frame {
+      background: linear-gradient(145deg, var(--navy-main), var(--navy-darkest));
+      border: 1.5px solid rgba(255,255,255,0.2);
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.04), 0 0 0 14px rgba(255,255,255,0.02), 0 40px 100px rgba(0,0,0,0.55);
+    }
+    .official-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 14px 5px 8px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px; font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(255,255,255,0.75); font-weight: 500;
+    }
+    .official-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 6px rgba(255,255,255,0.8);
+      animation: blink 2.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .stat-divider {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);
+    }
+    .seal-watermark {
+      position: absolute; right: -60px; bottom: -60px;
+      width: 420px; height: 420px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05); pointer-events: none; opacity: 0.6;
+    }
+    .seal-watermark::before {
+      content: ''; position: absolute; inset: 30px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .seal-watermark::after {
+      content: ''; position: absolute; inset: 60px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* ── HERO CTA ROW ── */
+    #hero-cta-row { display: flex; flex-direction: column; gap: 0.75rem; }
+    .hero-cta-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; height: 52px; padding: 0 1.75rem;
+      white-space: nowrap; text-align: center;
+    }
+    @media (min-width: 768px) {
+      #hero-cta-row { flex-direction: row; align-items: stretch; }
+      .hero-cta-btn { flex: 1; height: auto; min-height: 52px; }
+    }
+
+    /* ── VISION SECTION ── */
+    #vision {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-mid);
+    }
+    .vision-inner {
+      max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem;
+    }
+    .vision-stat-block {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--slate-border); border-left: 3px solid var(--navy-main);
+      background: var(--off-white);
+      transition: border-left-color 0.2s, background 0.2s;
+    }
+    .vision-stat-block:hover { border-left-color: var(--navy-mid); background: var(--slate-light); }
+    .vision-stat-icon {
+      width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-main));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,33,71,0.25);
+    }
+
+    /* ── QUICK LINKS ── */
+    .dc-quick-card {
+      display: flex; align-items: center; gap: 1rem; padding: 1.4rem 1.5rem;
+      background: var(--white); border: 1px solid var(--slate-mid);
+      border-left: 3px solid var(--navy-main); text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-left-color 0.2s, background 0.2s;
+    }
+    .dc-quick-card:hover {
+      transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,33,71,0.1);
+      border-left-color: var(--navy-bright); background: var(--slate-light);
+    }
+    .dc-qc-icon-wrap {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-main));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,33,71,0.3); transition: transform 0.2s;
+    }
+    .dc-quick-card:hover .dc-qc-icon-wrap { transform: scale(1.08); }
+    .dc-qc-icon { width: 20px; height: 20px; color: #fff; stroke-width: 1.75; }
+    .dc-qc-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .dc-qc-title { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; color: var(--text-dark); line-height: 1.2; }
+    .dc-qc-sub   { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.02em; }
+    .dc-qc-arrow { width: 16px; height: 16px; color: var(--slate-border); flex-shrink: 0; transition: color 0.2s, transform 0.2s; }
+    .dc-quick-card:hover .dc-qc-arrow { color: var(--navy-main); transform: translateX(3px); }
+
+    /* ── EVENT CARDS ── */
+    .dc-event-card {
+      background: var(--white); border: 1px solid var(--slate-mid); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .dc-event-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,33,71,0.1); }
+    .dc-event-date-block {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-main));
+      padding: 1.25rem 1.5rem; display: flex; align-items: baseline; gap: 0.5rem;
+    }
+    .dc-event-month { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+    .dc-event-day   { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 2.5rem; color: #fff; line-height: 1; }
+    .dc-event-body  { padding: 1.25rem 1.5rem 0.75rem; flex: 1; }
+    .dc-event-tag   { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--navy-main); margin-bottom: 0.5rem; }
+    .dc-event-title { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 1.2rem; color: var(--text-dark); line-height: 1.3; margin-bottom: 0.5rem; }
+    .dc-event-meta  { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+    .dc-event-learn-more {
+      display: flex; align-items: center; gap: 5px; margin: 0.75rem 1.5rem 1.25rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-main);
+      text-decoration: none; width: fit-content; border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .dc-event-learn-more:hover { color: var(--navy-bright); border-bottom-color: var(--navy-bright); }
+
+    /* ── PLAN CARDS ── */
+    .plan-card {
+      background: var(--white); border: 1px solid var(--slate-mid);
+      border-top: 3px solid var(--navy-main); border-radius: 14px; padding: 2.25rem;
+      transition: transform 0.3s, box-shadow 0.3s, border-top-color 0.3s;
+    }
+    .plan-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,33,71,0.1); border-top-color: var(--navy-bright); }
+    .plan-card .icon-wrap {
+      width: 54px; height: 54px; background: linear-gradient(135deg, var(--navy-deep), var(--navy-main));
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem; box-shadow: 0 6px 18px rgba(0,33,71,0.3);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .plan-card:hover .icon-wrap { transform: scale(1.07); box-shadow: 0 10px 26px rgba(0,33,71,0.42); }
+
+    /* ── ABOUT SECTION ── */
+    #about {
+      background:
+        radial-gradient(ellipse at 80% 10%, rgba(26,80,150,0.12) 0%, transparent 55%),
+        linear-gradient(160deg, var(--navy-darkest) 0%, var(--navy-dark) 55%, var(--navy-deep) 100%);
+      position: relative;
+    }
+    .bio-accent-line { width: 50px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0.6), transparent); }
+
+    /* ── CONTACT SECTION ── */
+    #contact { background: var(--slate-light); }
+    .form-input {
+      background: var(--white); border: 1.5px solid var(--slate-border);
+      color: var(--text-dark); font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.22s, box-shadow 0.22s;
+    }
+    .form-input:focus {
+      outline: none; border-color: var(--navy-main);
+      box-shadow: 0 0 0 3px rgba(0,33,71,0.1);
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+
+    /* ── SECTION LABEL & RULE ── */
+    .section-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; }
+    .navy-rule { display: block; width: 40px; height: 2px; background: var(--navy-main); margin: 0 auto; border-radius: 2px; }
+
+    /* ── MODAL ── */
+    #modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,8,15,0.7); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    #modal-overlay.open { opacity: 1; pointer-events: auto; }
+    #modal-box {
+      background: var(--white); width: 100%; max-width: 540px; max-height: 90svh; overflow-y: auto;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4); border-radius: 16px;
+      transform: translateY(18px); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    #modal-overlay.open #modal-box { transform: translateY(0); }
+
+    #issue-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,8,15,0.7); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    #issue-overlay.open { opacity: 1; pointer-events: auto; }
+    #issue-box {
+      background: var(--white); width: 100%; max-width: 500px; max-height: 90svh; overflow-y: auto;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4); border-radius: 16px;
+      transform: translateY(18px); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    #issue-overlay.open #issue-box { transform: translateY(0); }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-main));
+      border-radius: 16px 16px 0 0; padding: 1.75rem 2rem; position: relative;
+    }
+    .modal-header::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: rgba(255,255,255,0.4); border-radius: 16px 16px 0 0;
+    }
+    .modal-eyebrow  { font-family:'DM Sans';font-weight:300;font-size:0.6rem;letter-spacing:0.26em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px; }
+    .modal-title    { font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;font-weight:600;color:#fff; }
+    .modal-close    { position:absolute;top:1.4rem;right:1.4rem;background:rgba(255,255,255,0.1);border:none;cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);font-size:1rem;font-family:'DM Sans';transition:background 0.2s,color 0.2s; }
+    .modal-close:hover { background:rgba(255,255,255,0.2);color:#fff; }
+    .modal-body     { padding: 2rem; }
+    .field-label    { display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem; }
+    .field-input    { width:100%;background:var(--off-white);border:1.5px solid var(--slate-border);color:var(--text-dark);font-family:'DM Sans';font-weight:300;font-size:0.875rem;padding:0.78rem 1rem;outline:none;border-radius:6px;transition:border-color 0.2s,box-shadow 0.2s;appearance:none; }
+    .field-input:focus { border-color:var(--navy-main);box-shadow:0 0 0 3px rgba(0,33,71,0.1); }
+    .field-input::placeholder { color:var(--text-muted); }
+    .field-mb { margin-bottom: 1rem; }
+    .submit-btn     { width:100%;padding:1rem;background:var(--navy-main);color:#fff;font-family:'DM Sans';font-weight:700;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;border:none;cursor:pointer;border-radius:6px;transition:background 0.22s,transform 0.18s;box-shadow:0 4px 18px rgba(0,33,71,0.3); }
+    .submit-btn:hover { background:var(--navy-mid);transform:translateY(-1px); }
+    .submit-btn:active { transform:translateY(0); }
+    .modal-success  { display:none;flex-direction:column;align-items:center;text-align:center;padding:3rem 2rem; }
+    .modal-success.show { display:flex; }
+    .success-icon   { width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--navy-main),var(--navy-mid));display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;box-shadow:0 8px 24px rgba(0,33,71,0.3);color:#fff;font-size:1.4rem; }
+    .success-title  { font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600;color:var(--text-dark);margin-bottom:0.5rem; }
+    .success-body   { font-family:'DM Sans';font-weight:300;font-size:0.875rem;color:var(--text-muted);max-width:300px;line-height:1.65; }
+    .success-close  { margin-top:1.5rem;padding:0.75rem 2rem;background:var(--navy-main);color:#fff;font-family:'DM Sans';font-weight:700;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;border:none;cursor:pointer;border-radius:6px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy-darkest); border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* ── RESPONSIVE GRIDS ── */
+    @media (max-width: 768px) {
+      #quick-links [style*="grid-template-columns:repeat(3"],
+      #events [style*="grid-template-columns:repeat(3"] { grid-template-columns: 1fr !important; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      #events [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2,1fr) !important; }
+    }
+
+    /* ── FADE-UP ── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.72s cubic-bezier(0.22,1,0.36,1), transform 0.72s cubic-bezier(0.22,1,0.36,1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--white); }
+    ::-webkit-scrollbar-thumb { background: var(--navy-main); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT MODAL
+══════════════════════════════════════════════ -->
+<div id="modal-overlay" role="dialog" aria-modal="true">
+  <div id="modal-box">
+    <div class="modal-header">
+      <p class="modal-eyebrow">Direct Line to the Mayor</p>
+      <h2 class="modal-title">Contact Mayor King</h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="contact-form" onsubmit="submitContact(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="field-mb">
+          <div>
+            <label class="field-label">First Name</label>
+            <input type="text" class="field-input" placeholder="Jane" required />
+          </div>
+          <div>
+            <label class="field-label">Last Name</label>
+            <input type="text" class="field-input" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="field-mb">
+          <label class="field-label">Email Address</label>
+          <input type="email" class="field-input" placeholder="jane@email.com" required />
+        </div>
+        <div class="field-mb">
+          <label class="field-label" style="display:flex;justify-content:space-between;">
+            <span>Phone</span><span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text-muted);">Optional</span>
+          </label>
+          <input type="tel" class="field-input" placeholder="(470) 555-0100" />
+        </div>
+        <div class="field-mb">
+          <label class="field-label">Subject</label>
+          <select class="field-input" style="cursor:pointer;">
+            <option value="">Select a topic…</option>
+            <option>General Inquiry</option>
+            <option>City Services</option>
+            <option>Infrastructure / Roads</option>
+            <option>Zoning &amp; Planning</option>
+            <option>Public Safety</option>
+            <option>Economic Development</option>
+            <option>Community Events</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-mb" style="margin-bottom:1.5rem;">
+          <label class="field-label">Your Message</label>
+          <textarea class="field-input" rows="4" placeholder="Share your thoughts or concerns with Mayor King's office…" style="resize:none;" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message to Mayor's Office</button>
+        <p style="font-family:'DM Sans';font-weight:300;font-size:0.65rem;color:var(--text-muted);text-align:center;margin-top:0.75rem;">Your information is kept strictly confidential.</p>
+      </form>
+      <div id="modal-success" class="modal-success">
+        <div class="success-icon">✓</div>
+        <h3 class="success-title">Message Delivered</h3>
+        <p class="success-body">Mayor King's office will respond within 1–2 business days. Thank you for reaching out.</p>
+        <button class="success-close" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     REPORT AN ISSUE MODAL
+══════════════════════════════════════════════ -->
+<div id="issue-overlay" role="dialog" aria-modal="true">
+  <div id="issue-box">
+    <div class="modal-header">
+      <p class="modal-eyebrow">Public Works Department</p>
+      <h2 class="modal-title">Report a City Issue</h2>
+      <button class="modal-close" onclick="closeIssue()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="issue-form" onsubmit="submitIssue(event)">
+        <div class="field-mb">
+          <label class="field-label">Issue Type</label>
+          <select class="field-input" style="cursor:pointer;" required>
+            <option value="">Select issue type…</option>
+            <option>Pothole / Road Damage</option>
+            <option>Broken Street Light</option>
+            <option>Water Leak / Sewer Problem</option>
+            <option>Fallen Tree or Debris</option>
+            <option>Illegal Dumping</option>
+            <option>Park Maintenance</option>
+            <option>Sidewalk Damage</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-mb">
+          <label class="field-label">Location or Address</label>
+          <input type="text" class="field-input" placeholder="e.g., 442 Harbins Rd, Dacula" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="field-mb">
+          <div>
+            <label class="field-label" style="display:flex;justify-content:space-between;"><span>Your Name</span><span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text-muted);">Optional</span></label>
+            <input type="text" class="field-input" placeholder="Jane Doe" />
+          </div>
+          <div>
+            <label class="field-label" style="display:flex;justify-content:space-between;"><span>Email</span><span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text-muted);">Optional</span></label>
+            <input type="email" class="field-input" placeholder="jane@email.com" />
+          </div>
+        </div>
+        <div class="field-mb" style="margin-bottom:1.5rem;">
+          <label class="field-label">Description</label>
+          <textarea class="field-input" rows="3" placeholder="Describe the issue in as much detail as possible…" style="resize:none;"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Report</button>
+      </form>
+      <div id="issue-success" class="modal-success">
+        <div class="success-icon">✓</div>
+        <h3 class="success-title">Report Received</h3>
+        <p class="success-body">The City of Dacula Public Works team has been notified and will respond promptly.</p>
+        <button class="success-close" onclick="closeIssue()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-5" style="background:transparent;">
+  <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+
+    <a href="#" class="flex flex-col leading-none flex-shrink-0">
+      <span class="font-display text-lg font-semibold text-white tracking-wide leading-tight">Mayor Trey King</span>
+      <span style="font-size:0.6rem;letter-spacing:0.22em;" class="uppercase text-navy-200 mt-0.5">Official Digital Office · Dacula, GA</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-7">
+      <li><a href="#vision"  class="nav-link">Vision</a></li>
+      <li><a href="#plan"    class="nav-link">Strategic Plan</a></li>
+      <li><a href="#about"   class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#contact" class="btn-ghost px-4 py-2 rounded-sm">Get Involved</a></li>
+      <li>
+        <button onclick="openModal()" class="btn-white px-5 py-2.5 rounded-sm flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          Contact Mayor
+        </button>
+      </li>
+    </ul>
+
+    <button id="menu-btn" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Open menu">
+      <span class="block w-6 h-0.5 bg-white"></span>
+      <span class="block w-6 h-0.5 bg-white"></span>
+      <span class="block w-4 h-0.5 bg-white"></span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden mt-4 pb-4 border-t border-white/10">
+    <ul class="flex flex-col gap-4 pt-4 px-2">
+      <li><a href="#vision"  class="text-sm text-navy-200 hover:text-white block" onclick="closeMobileMenu()">Vision</a></li>
+      <li><a href="#plan"    class="text-sm text-navy-200 hover:text-white block" onclick="closeMobileMenu()">Strategic Plan</a></li>
+      <li><a href="#about"   class="text-sm text-navy-200 hover:text-white block" onclick="closeMobileMenu()">About</a></li>
+      <li><a href="#contact" class="text-sm text-navy-200 hover:text-white block" onclick="closeMobileMenu()">Contact</a></li>
+      <li><a href="#contact" class="btn-ghost inline-block px-5 py-2.5 rounded-sm" onclick="closeMobileMenu()">Get Involved</a></li>
+      <li><button onclick="openModal();closeMobileMenu();" class="btn-white inline-flex items-center gap-2 px-5 py-2.5 rounded-sm">✉ Contact Mayor King</button></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section id="hero" class="noise relative min-h-screen flex items-center pt-28 pb-20 px-6">
+
+  <div class="geo-ring" style="width:700px;height:700px;top:-200px;right:-200px;animation-delay:0s;"></div>
+  <div class="geo-ring" style="width:420px;height:420px;top:-80px;right:-80px;animation-delay:2.5s;border-color:rgba(255,255,255,0.04);"></div>
+  <div class="geo-ring" style="width:220px;height:220px;bottom:80px;left:-60px;animation-delay:5s;"></div>
+  <div class="absolute inset-0 pointer-events-none z-0" style="background:linear-gradient(115deg,transparent 55%,rgba(0,46,99,0.12) 55%,transparent 65%);"></div>
+  <div class="seal-watermark hidden md:block"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto w-full">
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+      <!-- Text -->
+      <div class="order-2 md:order-1">
+
+        <div class="mb-7 fade-up" style="transition-delay:0.05s">
+          <span class="official-badge">
+            <span class="dot"></span>
+            Official Digital Office · City of Dacula, Georgia
+          </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-light text-white leading-[1.08] mb-4 fade-up" style="transition-delay:0.15s">
+          A Modern Digital<br/>Front Door for<br/>
+          <em class="font-bold not-italic" style="color:rgba(255,255,255,0.95);text-shadow:0 0 40px rgba(255,255,255,0.2);">
+            Dacula Residents.
+          </em>
+        </h1>
+
+        <p class="font-display text-xl sm:text-2xl font-light italic mb-7 fade-up" style="transition-delay:0.22s;color:rgba(200,220,240,0.85);">
+          Serving Dacula with Three Decades of Dedication.
+        </p>
+
+        <p class="text-sm font-light leading-relaxed max-w-md mb-10 fade-up" style="transition-delay:0.28s;color:rgba(200,215,230,0.78);">
+          Mayor Trey King — educator, pharmacist, public servant, and 30-year Dacula resident — leads the City of Dacula with a lifelong commitment to community, transparency, and building a better Gwinnett County for every family.
+        </p>
+
+        <div class="fade-up" style="transition-delay:0.35s">
+          <div id="hero-cta-row">
+            <button onclick="openModal()" class="btn-navy hero-cta-btn rounded-sm">
+              Contact Mayor King
+            </button>
+            <button onclick="openIssue()" class="btn-white hero-cta-btn rounded-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+              Report a City Issue
+            </button>
+            <a href="#about" class="btn-ghost hero-cta-btn rounded-sm">Meet the Mayor</a>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 fade-up" style="transition-delay:0.45s;border-top:1px solid rgba(255,255,255,0.08);">
+          <div class="flex items-center gap-8">
+            <div>
+              <div class="font-display text-3xl font-light text-white">30+</div>
+              <div class="text-xs tracking-widest uppercase mt-0.5" style="color:rgba(200,220,240,0.5);">Years in Dacula</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div>
+              <div class="font-display text-3xl font-light text-white">26</div>
+              <div class="text-xs tracking-widest uppercase mt-0.5" style="color:rgba(200,220,240,0.5);">Years Teaching</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div>
+              <div class="font-display text-3xl font-light text-white">24/7</div>
+              <div class="text-xs tracking-widest uppercase mt-0.5" style="color:rgba(200,220,240,0.5);">City Access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="order-1 md:order-2 flex justify-center md:justify-end fade-up" style="transition-delay:0.2s">
+        <div class="photo-frame rounded-2xl w-72 h-96 sm:w-80 sm:h-[460px] flex flex-col items-center justify-center relative overflow-hidden">
+          <!-- ── REPLACE with actual photo:
+               <img src="images/mayor-trey-king.jpg" alt="Mayor Trey King"
+                    class="w-full h-full object-cover object-top" />
+          ── -->
+          <div class="flex flex-col items-center gap-3" style="opacity:0.3;">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" style="color:rgba(200,220,240,0.8);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span style="color:rgba(200,220,240,0.6);font-size:0.65rem;letter-spacing:0.2em;" class="uppercase">Official Photo</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-28" style="background:linear-gradient(to top,rgba(0,8,15,0.92),transparent);"></div>
+          <div class="absolute bottom-5 left-0 right-0 text-center px-4">
+            <div class="font-display text-white text-base font-light">Trey King</div>
+            <div style="font-size:0.6rem;letter-spacing:0.2em;color:rgba(200,220,240,0.65);" class="uppercase mt-1">Mayor · Dacula, Georgia</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="absolute bottom-0 left-0 right-0 h-20 z-10" style="background:linear-gradient(to top,var(--white),transparent);"></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     THE MAYOR'S VISION
+══════════════════════════════════════════════ -->
+<section id="vision">
+  <div class="vision-inner">
+
+    <div class="text-center mb-12 fade-up">
+      <p class="section-label mb-3" style="color:var(--navy-main);">Purpose &amp; Priorities</p>
+      <span class="navy-rule mb-5 block"></span>
+      <h2 class="font-display text-4xl sm:text-5xl font-light mb-5" style="color:var(--text-dark);">
+        The Mayor's <em class="font-semibold" style="color:var(--navy-main);">Vision</em>
+      </h2>
+      <!-- One-sentence mission summary from bio -->
+      <p class="text-base font-light leading-relaxed max-w-2xl mx-auto" style="color:var(--text-mid);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;line-height:1.65;">
+        "To draw on a lifetime of service — as an educator, pharmacist, and public servant — to lead Dacula with the same dedication he has brought to every classroom, every planning meeting, and every community he has served for over 30 years."
+      </p>
+    </div>
+
+    <!-- Stat blocks: key biographical highlights -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:3rem;" class="vision-grid">
+      <style>@media(max-width:768px){.vision-grid{grid-template-columns:1fr!important;}}</style>
+
+      <div class="vision-stat-block fade-up" style="transition-delay:0.06s">
+        <div class="vision-stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;color:#fff;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+          </svg>
+        </div>
+        <div>
+          <p style="font-family:'DM Sans';font-weight:600;font-size:0.85rem;color:var(--text-dark);margin-bottom:2px;">Educator · 26 Years</p>
+          <p style="font-family:'DM Sans';font-weight:300;font-size:0.75rem;color:var(--text-muted);line-height:1.5;">Chemistry teacher at Collins Hill High School, Gwinnett County's most successful public schools.</p>
+        </div>
+      </div>
+
+      <div class="vision-stat-block fade-up" style="transition-delay:0.12s">
+        <div class="vision-stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;color:#fff;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+          </svg>
+        </div>
+        <div>
+          <p style="font-family:'DM Sans';font-weight:600;font-size:0.85rem;color:var(--text-dark);margin-bottom:2px;">Public Servant · Lifelong</p>
+          <p style="font-family:'DM Sans';font-weight:300;font-size:0.75rem;color:var(--text-muted);line-height:1.5;">Zoning Board, Planning Commission Chairman, City Council, and GwMA President &amp; Vice President.</p>
+        </div>
+      </div>
+
+      <div class="vision-stat-block fade-up" style="transition-delay:0.18s">
+        <div class="vision-stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;color:#fff;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+        </div>
+        <div>
+          <p style="font-family:'DM Sans';font-weight:600;font-size:0.85rem;color:var(--text-dark);margin-bottom:2px;">Community Volunteer</p>
+          <p style="font-family:'DM Sans';font-weight:300;font-size:0.75rem;color:var(--text-muted);line-height:1.5;">Red Cross, Habitat for Humanity, prison ministry, Gwinnett's Indigent Care Clinic, and more.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vision quote card -->
+    <div class="fade-up" style="background:var(--navy-darkest);border-radius:14px;padding:2.5rem 3rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy-bright),rgba(255,255,255,0.3),var(--navy-bright));"></div>
+      <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:2.5rem;align-items:start;" class="vision-quote-grid">
+        <style>@media(max-width:768px){.vision-quote-grid{grid-template-columns:1fr!important;}.vision-quote-div{display:none!important;}}  </style>
+        <div>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;color:rgba(255,255,255,0.85);line-height:1.65;margin-bottom:1rem;">
+            "Throughout his adult life, Trey has derived immense satisfaction from working with people and helping those in need — a passion that now drives every decision he makes as Mayor of Dacula."
+          </p>
+          <p style="font-family:'DM Sans';font-weight:400;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(200,220,240,0.55);">— Mayor's Official Biography</p>
+        </div>
+        <div class="vision-quote-div" style="width:1px;background:rgba(255,255,255,0.08);height:100%;min-height:80px;"></div>
+        <div style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(200,220,240,0.4);flex-shrink:0;"></div>
+            <span style="font-family:'DM Sans';font-weight:300;font-size:0.8rem;color:rgba(200,220,240,0.7);">B.S. Pharmacy, University of Georgia</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(200,220,240,0.4);flex-shrink:0;"></div>
+            <span style="font-family:'DM Sans';font-weight:300;font-size:0.8rem;color:rgba(200,220,240,0.7);">M.S., Piedmont College</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(200,220,240,0.4);flex-shrink:0;"></div>
+            <span style="font-family:'DM Sans';font-weight:300;font-size:0.8rem;color:rgba(200,220,240,0.7);">Ed.S. Leadership, Lincoln Memorial University</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(200,220,240,0.4);flex-shrink:0;"></div>
+            <span style="font-family:'DM Sans';font-weight:300;font-size:0.8rem;color:rgba(200,220,240,0.7);">15 years as retail pharmacist</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(200,220,240,0.4);flex-shrink:0;"></div>
+            <span style="font-family:'DM Sans';font-weight:300;font-size:0.8rem;color:rgba(200,220,240,0.7);">Dacula resident 30+ years · Married 40 years</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     QUICK LINKS GRID
+══════════════════════════════════════════════ -->
+<section id="quick-links" style="background:var(--white);border-bottom:1px solid var(--slate-mid);padding:3.5rem 1.5rem;">
+  <div class="max-w-6xl mx-auto">
+    <p style="font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;font-weight:500;color:var(--navy-main);text-align:center;margin-bottom:2rem;font-family:'DM Sans',sans-serif;">City Services</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;">
+
+      <a href="#" target="_blank" rel="noopener" class="dc-quick-card fade-up" style="transition-delay:0.05s">
+        <div class="dc-qc-icon-wrap"><i data-lucide="credit-card" class="dc-qc-icon"></i></div>
+        <div class="dc-qc-text">
+          <span class="dc-qc-title">Pay Utilities</span>
+          <span class="dc-qc-sub">Online payment portal</span>
+        </div>
+        <i data-lucide="arrow-right" class="dc-qc-arrow"></i>
+      </a>
+
+      <a href="#events" class="dc-quick-card fade-up" style="transition-delay:0.12s">
+        <div class="dc-qc-icon-wrap"><i data-lucide="calendar-days" class="dc-qc-icon"></i></div>
+        <div class="dc-qc-text">
+          <span class="dc-qc-title">Community Calendar</span>
+          <span class="dc-qc-sub">Events, meetings &amp; more</span>
+        </div>
+        <i data-lucide="arrow-right" class="dc-qc-arrow"></i>
+      </a>
+
+      <button onclick="openModal()" class="dc-quick-card fade-up" style="transition-delay:0.19s;text-align:left;cursor:pointer;border:none;">
+        <div class="dc-qc-icon-wrap"><i data-lucide="landmark" class="dc-qc-icon"></i></div>
+        <div class="dc-qc-text">
+          <span class="dc-qc-title">Contact City Hall</span>
+          <span class="dc-qc-sub">Send a message to the Mayor</span>
+        </div>
+        <i data-lucide="arrow-right" class="dc-qc-arrow"></i>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     EVENTS
+══════════════════════════════════════════════ -->
+<section id="events" style="background:var(--slate-light);padding:5rem 1.5rem;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center fade-up" style="margin-bottom:3rem;">
+      <p class="section-label mb-3" style="color:var(--navy-main);">What's Happening</p>
+      <span class="navy-rule mb-5 block"></span>
+      <h2 class="font-display" style="font-size:clamp(2rem,4vw,2.75rem);font-weight:300;color:var(--text-dark);line-height:1.15;">
+        Upcoming in <em class="font-semibold" style="color:var(--navy-main);">Dacula</em>
+      </h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;">
+
+      <div class="dc-event-card fade-up" style="transition-delay:0.08s">
+        <div class="dc-event-date-block"><span class="dc-event-month">Jul</span><span class="dc-event-day">14</span></div>
+        <div class="dc-event-body">
+          <p class="dc-event-tag">City Council</p>
+          <h3 class="dc-event-title">Dacula City Council Regular Meeting</h3>
+          <p class="dc-event-meta">7:00 PM · Dacula City Hall</p>
+        </div>
+        <a href="#" class="dc-event-learn-more">Learn More <i data-lucide="chevron-right" style="width:13px;height:13px;display:inline;"></i></a>
+      </div>
+
+      <div class="dc-event-card fade-up" style="transition-delay:0.16s">
+        <div class="dc-event-date-block"><span class="dc-event-month">Jul</span><span class="dc-event-day">22</span></div>
+        <div class="dc-event-body">
+          <p class="dc-event-tag">Community</p>
+          <h3 class="dc-event-title">Dacula Community Farmers Market</h3>
+          <p class="dc-event-meta">8:00 AM · Dacula Park</p>
+        </div>
+        <a href="#" class="dc-event-learn-more">Learn More <i data-lucide="chevron-right" style="width:13px;height:13px;display:inline;"></i></a>
+      </div>
+
+      <div class="dc-event-card fade-up" style="transition-delay:0.24s">
+        <div class="dc-event-date-block"><span class="dc-event-month">Aug</span><span class="dc-event-day">11</span></div>
+        <div class="dc-event-body">
+          <p class="dc-event-tag">Planning</p>
+          <h3 class="dc-event-title">Dacula Planning Commission Meeting</h3>
+          <p class="dc-event-meta">7:00 PM · City Hall Council Chambers</p>
+        </div>
+        <a href="#" class="dc-event-learn-more">Learn More <i data-lucide="chevron-right" style="width:13px;height:13px;display:inline;"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     THE BIG FOUR — STRATEGIC PLAN
+══════════════════════════════════════════════ -->
+<section id="plan" style="background:var(--white);padding:6rem 1.5rem;">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 fade-up">
+      <p class="section-label mb-3" style="color:var(--navy-main);">City Services</p>
+      <span class="navy-rule mb-5 block"></span>
+      <h2 class="font-display text-4xl sm:text-5xl font-light mb-5" style="color:var(--text-dark);">
+        Four Direct Lines into <em class="font-semibold" style="color:var(--navy-main);">City Hall</em>
+      </h2>
+      <p class="text-sm font-light leading-relaxed max-w-xl mx-auto" style="color:var(--text-muted);">
+        Every resident service, accessible in two taps. No directories. No dead ends. Just clean, direct access to the city services you need.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+      <!-- 01: Direct Line to Mayor -->
+      <div class="plan-card fade-up" style="transition-delay:0.06s;cursor:pointer;" onclick="openModal()">
+        <div class="icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold mb-2" style="color:var(--text-dark);">Direct Line to Mayor King</h3>
+        <p class="text-xs tracking-widest uppercase mb-4 font-medium" style="color:var(--navy-main);letter-spacing:0.15em;">Action 01</p>
+        <p class="text-sm leading-relaxed font-light" style="color:var(--text-muted);">
+          Send a secure, direct message to Mayor Trey King's office. With over 30 years of community involvement, Mayor King personally values every message from a Dacula resident. Responses within 1–2 business days.
+        </p>
+        <div style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans';font-weight:600;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy-main);border-bottom:1px solid var(--slate-border);padding-bottom:2px;">
+          Open Contact Form →
+        </div>
+      </div>
+
+      <!-- 02: Report a City Issue -->
+      <div class="plan-card fade-up" style="transition-delay:0.12s;cursor:pointer;" onclick="openIssue()">
+        <div class="icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold mb-2" style="color:var(--text-dark);">Report a City Issue</h3>
+        <p class="text-xs tracking-widest uppercase mb-4 font-medium" style="color:var(--navy-main);letter-spacing:0.15em;">Action 02</p>
+        <p class="text-sm leading-relaxed font-light" style="color:var(--text-muted);">
+          Potholes, broken street lights, water leaks, park maintenance — report any city issue directly to Dacula Public Works. As a former Planning Commission Chairman, Mayor King understands infrastructure personally.
+        </p>
+        <div style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans';font-weight:600;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy-main);border-bottom:1px solid var(--slate-border);padding-bottom:2px;">
+          File a Report →
+        </div>
+      </div>
+
+      <!-- 03: Resident Services -->
+      <div class="plan-card fade-up" style="transition-delay:0.18s;">
+        <div class="icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold mb-2" style="color:var(--text-dark);">Resident Services &amp; Payments</h3>
+        <p class="text-xs tracking-widest uppercase mb-4 font-medium" style="color:var(--navy-main);letter-spacing:0.15em;">Action 03</p>
+        <p class="text-sm leading-relaxed font-light" style="color:var(--text-muted);">
+          Pay utility bills, apply for permits, access zoning information, and manage your city services — all online, available 24/7. As a Dacula Zoning Board member, Mayor King helped shape the very processes you use today.
+        </p>
+        <div style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans';font-weight:600;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy-main);border-bottom:1px solid var(--slate-border);padding-bottom:2px;">
+          Access Portal →
+        </div>
+      </div>
+
+      <!-- 04: Public Transparency -->
+      <div class="plan-card fade-up" style="transition-delay:0.24s;">
+        <div class="icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold mb-2" style="color:var(--text-dark);">Public Transparency &amp; Records</h3>
+        <p class="text-xs tracking-widest uppercase mb-4 font-medium" style="color:var(--navy-main);letter-spacing:0.15em;">Action 04</p>
+        <p class="text-sm leading-relaxed font-light" style="color:var(--text-muted);">
+          Council minutes, city budgets, land use plans, and public records — fully accessible to every Dacula resident. Mayor King helped author both the 2010 and 2030 Comprehensive Land Use Plans. Open government is personal to him.
+        </p>
+        <div style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans';font-weight:600;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy-main);border-bottom:1px solid var(--slate-border);padding-bottom:2px;">
+          View Records →
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ABOUT THE MAYOR
+══════════════════════════════════════════════ -->
+<section id="about" class="py-24 px-6 relative overflow-hidden noise">
+
+  <div class="absolute top-0 right-0 pointer-events-none" style="width:500px;height:500px;background:radial-gradient(ellipse,rgba(26,80,150,0.1) 0%,transparent 70%);transform:translate(30%,-30%);"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-12 items-start">
+
+      <!-- Portrait + name plate -->
+      <div class="md:col-span-4 fade-up">
+        <div class="photo-frame rounded-2xl w-full aspect-[3/4] flex flex-col items-center justify-center relative overflow-hidden mb-6">
+          <!-- ── REPLACE with: <img src="images/mayor-trey-king-about.jpg" alt="Mayor Trey King" class="w-full h-full object-cover object-top" /> ── -->
+          <div class="flex flex-col items-center gap-3" style="opacity:0.3;">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" style="color:rgba(200,220,240,0.8);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span style="color:rgba(200,220,240,0.6);font-size:0.65rem;letter-spacing:0.2em;" class="uppercase">Official Photo</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-28" style="background:linear-gradient(to top,rgba(0,8,15,0.92),transparent);"></div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;" class="p-5 backdrop-blur-sm">
+          <div class="bio-accent-line mb-3"></div>
+          <p style="font-size:0.65rem;letter-spacing:0.25em;color:rgba(200,220,240,0.62);" class="uppercase mb-1">Mayor · Dacula, Georgia</p>
+          <h3 class="font-display text-2xl text-white font-semibold">Trey King</h3>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span style="font-size:0.62rem;letter-spacing:0.12em;color:rgba(200,220,240,0.7);border:1px solid rgba(200,220,240,0.2);border-radius:100px;padding:3px 10px;" class="uppercase">30+ Year Resident</span>
+            <span style="font-size:0.62rem;letter-spacing:0.12em;color:rgba(200,220,240,0.62);border:1px solid rgba(200,220,240,0.15);border-radius:100px;padding:3px 10px;" class="uppercase">Educator &amp; Pharmacist</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio text -->
+      <div class="md:col-span-8 fade-up" style="transition-delay:0.15s">
+        <p class="section-label mb-4" style="color:rgba(200,220,240,0.65);">About Mayor King</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-white font-light leading-tight mb-8">
+          Rooted in Dacula.<br/>
+          <em class="font-bold" style="color:rgba(255,255,255,0.9);">Three Decades of Service.</em>
+        </h2>
+
+        <div class="space-y-5 text-sm font-light leading-relaxed" style="color:rgba(200,215,230,0.8);">
+          <p>
+            Trey King has been a resident of Dacula for over 30 years. Before moving to Dacula, he completed high school in Stephens County. He attended Young Harris College earning an Associate of Science Degree, then earned his Bachelor of Science in Pharmacy at the University of Georgia, followed by a Master of Science from Piedmont College and a Specialist in Education Leadership from Lincoln Memorial University.
+          </p>
+          <p>
+            After 15 years as a retail pharmacist, Trey followed his passion to become a teacher. Now in his 26th year as a Chemistry teacher at Collins Hill High School — one of Gwinnett County's most successful public schools — he has mentored new teachers, served as safety team advisor, developed curriculum, and advocated for hundreds of struggling students. For 18 years, he has served as the school's liaison to the Professional Association of Georgia Educators.
+          </p>
+          <p>
+            In public service, Trey served on the Dacula Zoning Board of Appeals, as a member and later Chairman of the Dacula Planning Commission, and as a dedicated Dacula City Councilmember. He was a participant in both the 2010 and 2030 Comprehensive Land Use Plan Steering Committees. He has also served as both President and Vice President of the Gwinnett Municipal Association and on the Gwinnett Chamber of Commerce Board of Directors.
+          </p>
+          <p>
+            Beyond public roles, Trey has volunteered with Good Samaritan Ministries, the American Red Cross, Habitat for Humanity, Gwinnett Recycles, the Indigent Care Clinic, and more. He plays bass clarinet in local orchestras, is studying the bagpipes, and loves vintage automobiles. He and his wife Dawn have been married 40 years, have three sons, and recently became second-time grandparents.
+          </p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          <button onclick="openModal()" class="btn-navy px-6 py-3 rounded-sm">Contact the Mayor</button>
+          <button onclick="openModal()" class="btn-white px-6 py-3 rounded-sm flex items-center gap-2">★ Support the Vision</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTACT (inline form)
+══════════════════════════════════════════════ -->
+<section id="contact" style="background:var(--slate-light);padding:6rem 1.5rem;">
+  <div class="max-w-2xl mx-auto">
+
+    <div class="text-center mb-12 fade-up">
+      <p class="section-label mb-3" style="color:var(--navy-main);">We Are Listening</p>
+      <span class="navy-rule mb-5 block"></span>
+      <h2 class="font-display text-4xl sm:text-5xl font-light mb-5" style="color:var(--text-dark);">
+        Get in <em class="font-semibold" style="color:var(--navy-main);">Touch</em>
+      </h2>
+      <p class="text-sm font-light leading-relaxed" style="color:var(--text-muted);">
+        Whether you have a question, a concern, or an idea for Dacula — Mayor King's office is always ready to hear from you.
+      </p>
+    </div>
+
+    <div class="fade-up" style="transition-delay:0.1s;background:var(--white);border-radius:16px;padding:2.5rem;box-shadow:0 8px 40px rgba(0,33,71,0.08);border:1px solid var(--slate-mid);">
+      <form id="page-contact-form" onsubmit="submitPageContact(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div>
+            <label style="display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem;">First Name</label>
+            <input type="text" class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="Jane" required />
+          </div>
+          <div>
+            <label style="display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem;">Last Name</label>
+            <input type="text" class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="Doe" required />
+          </div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label style="display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem;">Email Address</label>
+          <input type="email" class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="jane@email.com" required />
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label style="display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem;">
+            Phone <span style="text-transform:none;letter-spacing:0;font-weight:300;font-size:0.75rem;color:var(--text-muted);">(optional)</span>
+          </label>
+          <input type="tel" class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="(470) 555-0100" />
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label style="display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem;">Subject</label>
+          <select class="form-input w-full rounded-lg px-4 py-3 text-sm" style="cursor:pointer;appearance:none;">
+            <option value="">Select a topic…</option>
+            <option>General Inquiry</option>
+            <option>City Services</option>
+            <option>Infrastructure / Roads</option>
+            <option>Zoning &amp; Planning</option>
+            <option>Public Safety</option>
+            <option>Economic Development</option>
+            <option>Community Events</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div style="margin-bottom:1.75rem;">
+          <label style="display:block;font-family:'DM Sans';font-weight:500;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dark);margin-bottom:0.45rem;">Your Message</label>
+          <textarea class="form-input w-full rounded-lg px-4 py-3 text-sm" rows="5" placeholder="Share your thoughts, concerns, or ideas for Dacula…" style="resize:none;" required></textarea>
+        </div>
+        <button type="submit" class="btn-navy w-full py-4 rounded-lg text-sm">
+          Send Message to Mayor's Office
+        </button>
+        <p style="font-family:'DM Sans';font-weight:300;font-size:0.65rem;color:var(--text-muted);text-align:center;margin-top:0.85rem;">Your information is kept confidential and used solely to respond to your inquiry.</p>
+      </form>
+
+      <div id="page-contact-success" style="display:none;flex-direction:column;align-items:center;text-align:center;padding:2rem 0;">
+        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--navy-main),var(--navy-mid));display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:#fff;font-size:1.4rem;">✓</div>
+        <h3 class="font-display text-2xl" style="color:var(--text-dark);margin-bottom:0.5rem;">Message Delivered</h3>
+        <p style="font-family:'DM Sans';font-weight:300;font-size:0.875rem;color:var(--text-muted);max-width:300px;line-height:1.65;">Mayor King's office will respond within 1–2 business days. Thank you for reaching out.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 mb-8" style="border-bottom:1px solid rgba(255,255,255,0.07);">
+      <div class="text-center md:text-left">
+        <span class="font-display text-xl text-white font-semibold tracking-wide">Mayor Trey King</span>
+        <p class="text-xs tracking-wider mt-1" style="color:rgba(200,220,240,0.38);">Official Digital Office · City of Dacula, Georgia</p>
+        <p class="text-xs mt-0.5" style="color:rgba(255,255,255,0.22);letter-spacing:0.06em;">442 Harbins Rd, Dacula, GA 30019</p>
+      </div>
+
+      <ul class="flex flex-wrap items-center justify-center gap-6">
+        <li><a href="#vision"  class="nav-link" style="font-size:0.7rem;">Vision</a></li>
+        <li><a href="#plan"    class="nav-link" style="font-size:0.7rem;">Services</a></li>
+        <li><a href="#about"   class="nav-link" style="font-size:0.7rem;">About</a></li>
+        <li><a href="#contact" class="nav-link" style="font-size:0.7rem;">Contact</a></li>
+        <li>
+          <button onclick="openModal()" class="text-xs uppercase tracking-widest font-semibold" style="color:rgba(200,220,240,0.55);background:none;border:none;cursor:pointer;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(200,220,240,0.55)'">★ Contact Mayor</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SSL badges -->
+    <div class="flex justify-center gap-4 mb-6 flex-wrap">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:0.45rem 0.9rem;">
+        <div style="width:5px;height:5px;border-radius:50%;background:rgba(200,220,240,0.7);"></div>
+        <span style="font-family:'DM Sans';font-weight:400;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.38);">SSL Secure Infrastructure</span>
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:0.45rem 0.9rem;">
+        <div style="width:5px;height:5px;border-radius:50%;background:rgba(200,220,240,0.7);"></div>
+        <span style="font-family:'DM Sans';font-weight:400;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.38);">Mobile Optimized</span>
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:0.45rem 0.9rem;">
+        <div style="width:5px;height:5px;border-radius:50%;background:rgba(200,220,240,0.7);"></div>
+        <span style="font-family:'DM Sans';font-weight:400;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.38);">Official Digital Office</span>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <p class="text-xs leading-relaxed font-light" style="color:rgba(180,200,220,0.35);">
+        City of Dacula, Georgia · Official Prototype · &copy; 2025
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onload="lucide.createIcons()"></script>
+
+<script>
+  /* ── Nav scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Mobile menu ── */
+  const menuBtn    = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+
+  /* ── Contact modal ── */
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display = 'block';
+      document.getElementById('modal-success').classList.remove('show');
+      document.getElementById('contact-form').reset();
+    }, 350);
+  }
+  function submitContact(e) {
+    e.preventDefault();
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('modal-success').classList.add('show');
+  }
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* ── Issue modal ── */
+  function openIssue() {
+    document.getElementById('issue-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeIssue() {
+    document.getElementById('issue-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      document.getElementById('issue-form').style.display = 'block';
+      document.getElementById('issue-success').classList.remove('show');
+      document.getElementById('issue-form').reset();
+    }, 350);
+  }
+  function submitIssue(e) {
+    e.preventDefault();
+    document.getElementById('issue-form').style.display = 'none';
+    document.getElementById('issue-success').classList.add('show');
+  }
+  document.getElementById('issue-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeIssue();
+  });
+
+  /* ── Page contact form ── */
+  function submitPageContact(e) {
+    e.preventDefault();
+    document.getElementById('page-contact-form').style.display = 'none';
+    document.getElementById('page-contact-success').style.display = 'flex';
+  }
+
+  /* ── Keyboard close ── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); closeIssue(); }
+  });
+
+  /* ── Fade-up observer ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  window.addEventListener('load', () => {
+    document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
+    if (window.lucide) lucide.createIcons();
+  });
+</script>
+
+</body>
+</html>
